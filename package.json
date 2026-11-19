@@ -1,0 +1,11 @@
+{
+  "name": "niyomscript",
+  "version": "1.0.0",
+  "description": "A custom programming language that transpiles to JavaScript",
+  "type": "module",
+  "scripts": {
+    "test:step1": "node tests/step1-test.js",
+    "test:step2": "node tests/step2-test.js",
+    "test:step3": "node tests/step3-test.js"
+  }
+}

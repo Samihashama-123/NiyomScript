@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NiyomScript — Code with your own Niyom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <a href="#home" class="brand">
+                <div class="brand-logo">N</div>
+
+                <div class="brand-info">
+                    <span class="brand-name">NiyomScript</span>
+                    <span class="brand-subtitle">Custom Programming Language</span>
+                </div>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#playground" class="nav-link">Playground</a>
+                <a href="#documentation" class="nav-link">Documentation</a>
+            </div>
+
+            <a href="#playground" class="nav-cta">
+                Try NiyomScript ↗
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Introducing NiyomScript v1.0
+            </div>
+
+            <h1>
+                Code with your<br>
+                own <span class="gradient-text">Niyom.</span>
+            </h1>
+
+            <p class="hero-description">
+                A simple custom programming language built from scratch.
+                Write code in your own style and watch it transform
+                into JavaScript.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#playground" class="primary-button">
+                    Try Playground
+                    <span>→</span>
+                </a>
+
+                <a href="#documentation" class="secondary-button">
+                    Read Documentation
+                    <span>↓</span>
+                </a>
+
+            </div>
+
+            <div class="hero-features">
+
+                <div class="hero-feature">
+                    <span class="feature-icon">⌘</span>
+                    <span>Simple Syntax</span>
+                </div>
+
+                <div class="hero-feature">
+                    <span class="feature-icon">{ }</span>
+                    <span>Built from Scratch</span>
+                </div>
+
+                <div class="hero-feature">
+                    <span class="feature-icon">↗</span>
+                    <span>JavaScript Transpiler</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-decoration hero-glow"></div>
+
+    </section>
+
+
+    <!-- PLAYGROUND SECTION -->
+    <section class="playground-section" id="playground">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                INTERACTIVE ENVIRONMENT
+            </div>
+
+            <h2>
+                Try <span class="gradient-text">NiyomScript.</span>
+            </h2>
+
+            <p>
+                Write, execute, and explore your code in real time.
+            </p>
+
+        </div>
+
+
+        <div class="playground-container">
+
+            <!-- CODE EDITOR -->
+            <div class="editor-panel">
+
+                <div class="panel-header">
+
+                    <div class="panel-title">
+                        <span class="panel-icon">&lt;/&gt;</span>
+                        Code Editor
+                    </div>
+
+                    <div class="editor-actions">
+
+                        <select id="exampleSelector">
+                            <option value="hello">Hello World</option>
+                            <option value="variables">Variables</option>
+                            <option value="condition">Condition</option>
+                            <option value="loop">Loop</option>
+                            <option value="evenodd">Even / Odd</option>
+                        </select>
+
+                        <button id="clearBtn" class="small-button">
+                            Clear
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="editor-body">
+
+                    <div id="lineNumbers" class="line-numbers"></div>
+
+                    <div class="editor-stack">
+
+                        <pre id="highlightLayer" aria-hidden="true"></pre>
+
+                        <textarea
+                            id="codeEditor"
+                            spellcheck="false"
+                            autocapitalize="off"
+                            autocomplete="off"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+            <div class="playground-right">
+
+
+                <!-- OUTPUT -->
+                <div class="output-panel">
+
+                    <div class="panel-header">
+
+                        <div class="panel-title">
+                            <span class="panel-icon">▶</span>
+                            Output Console
+                        </div>
+
+                        <button id="clearOutputBtn" class="small-button">
+                            Clear
+                        </button>
+
+                    </div>
+
+
+                    <div id="outputConsole" class="output-content">
+
+                        <div class="output-empty">
+
+                            <div class="empty-icon">⌘</div>
+
+                            <p>Your program output will appear here.</p>
+
+                            <span>Press Run to execute your code.</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GENERATED JAVASCRIPT -->
+                <div class="generated-panel">
+
+                    <div class="panel-header">
+
+                        <div class="panel-title">
+                            <span class="panel-icon">{ }</span>
+                            Transpiled JavaScript
+                        </div>
+
+                        <button id="copyJsBtn" class="small-button">
+                            Copy
+                        </button>
+
+                    </div>
+
+
+                    <pre id="generatedCode" class="generated-content">// Generated JavaScript will appear here</pre>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RUN BAR -->
+        <div class="run-bar">
+
+            <div class="footer-status">
+                <span class="status-dot"></span>
+                <span id="statusText">Ready</span>
+            </div>
+
+            <button id="runBtn" class="run-button">
+                <span>▶</span>
+                Run Code
+                <span class="run-shortcut">Ctrl + Enter</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- DOCUMENTATION -->
+    <section class="documentation-section" id="documentation">
+
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                LANGUAGE REFERENCE
+            </div>
+
+            <h2>
+                Learn <span class="gradient-text">NiyomScript.</span>
+            </h2>
+
+            <p>
+                Everything you need to understand and write your own NiyomScript code.
+            </p>
+
+        </div>
+
+
+        <div class="docs-layout">
+
+
+            <!-- SIDEBAR -->
+            <aside class="docs-sidebar">
+
+                <div class="sidebar-title">
+                    DOCUMENTATION
+                </div>
+
+                <a href="#docs-introduction" class="docs-link active">Introduction</a>
+                <a href="#docs-getting-started" class="docs-link">Getting Started</a>
+                <a href="#docs-syntax" class="docs-link">Syntax &amp; Structure</a>
+                <a href="#docs-variables" class="docs-link">Variables</a>
+                <a href="#docs-data-types" class="docs-link">Data Types</a>
+                <a href="#docs-operators" class="docs-link">Operators</a>
+                <a href="#docs-output" class="docs-link">Output</a>
+                <a href="#docs-conditions" class="docs-link">Conditions</a>
+                <a href="#docs-loops" class="docs-link">Loops</a>
+                <a href="#docs-examples" class="docs-link">Examples</a>
+
+            </aside>
+
+
+            <!-- DOCUMENTATION CONTENT -->
+            <div class="docs-content">
+
+
+                <!-- INTRODUCTION -->
+                <article class="docs-article" id="docs-introduction">
+
+                    <div class="docs-kicker">OVERVIEW</div>
+
+                    <h2>Introduction</h2>
+
+                    <p>
+                        NiyomScript is a custom programming language designed to make
+                        programming more interesting through its own syntax.
+                        It is built from scratch and translates NiyomScript code
+                        into JavaScript for execution.
+                    </p>
+
+                    <p>
+                        The language includes variables, expressions, conditions,
+                        loops, logical operations, and output statements.
+                    </p>
+
+                    <div class="docs-info-box">
+
+                        <strong>What is NiyomScript?</strong>
+
+                        <p>
+                            A custom language with its own tokenizer, parser,
+                            code generator, AST validator, and execution environment.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- GETTING STARTED -->
+                <article class="docs-article" id="docs-getting-started">
+
+                    <div class="docs-kicker">FIRST PROGRAM</div>
+
+                    <h2>Getting Started</h2>
+
+                    <p>
+                        Every NiyomScript program begins with
+                        <code>niyom_start</code> and ends with
+                        <code>niyom_end</code>.
+                    </p>
+
+                    <p>Let's write your first program:</p>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>NiyomScript</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+lekho "Hello, World!"
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <p class="docs-explanation">
+                        <code>niyom_start</code> marks the beginning of your program.
+                        <code>lekho</code> displays output, and
+                        <code>niyom_end</code> marks the end of the program.
+                    </p>
+
+                </article>
+
+
+                <!-- SYNTAX -->
+                <article class="docs-article" id="docs-syntax">
+
+                    <div class="docs-kicker">LANGUAGE RULES</div>
+
+                    <h2>Syntax &amp; Structure</h2>
+
+                    <p>
+                        NiyomScript uses its own keywords to define programs,
+                        statements, and code blocks. A program must be written
+                        between its starting and ending keywords.
+                    </p>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Program Structure</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+// Your code goes here
+lekho "Welcome"
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <ul class="docs-list">
+                        <li><code>niyom_start</code> — starts the program.</li>
+                        <li><code>niyom_end</code> — ends the program.</li>
+                        <li><code>//</code> — creates a single-line comment.</li>
+                        <li><code>bondho</code> — closes a condition or loop block.</li>
+                        <li>Indentation improves readability.</li>
+                    </ul>
+
+                </article>
+
+
+                <!-- VARIABLES -->
+                <article class="docs-article" id="docs-variables">
+
+                    <div class="docs-kicker">STORE INFORMATION</div>
+
+                    <h2>Variables</h2>
+
+                    <p>
+                        Variables allow you to store data and use it later.
+                        Declare a variable using the <code>man</code> keyword.
+                    </p>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Variable Declaration</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+man age = 20
+man name = "Farhan"
+
+lekho name
+lekho age
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <h3>Changing a variable</h3>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Assignment</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+man age = 20
+age = 21
+
+lekho age
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <p class="docs-explanation">
+                        Use <code>man</code> to declare a variable.
+                        After declaring it, you can update its value using assignment.
+                    </p>
+
+                </article>
+
+
+                <!-- DATA TYPES -->
+                <article class="docs-article" id="docs-data-types">
+
+                    <div class="docs-kicker">DATA</div>
+
+                    <h2>Data Types</h2>
+
+                    <p>
+                        NiyomScript supports common types of data used in programming.
+                    </p>
+
+
+                    <div class="docs-type-grid">
+
+
+                        <div class="docs-type-card">
+
+                            <span class="type-symbol">123</span>
+
+                            <h3>Number</h3>
+
+                            <p>Numeric values used for calculations.</p>
+
+                            <code>man age = 20</code>
+
+                        </div>
+
+
+                        <div class="docs-type-card">
+
+                            <span class="type-symbol">Aa</span>
+
+                            <h3>String</h3>
+
+                            <p>Text enclosed inside quotation marks.</p>
+
+                            <code>man name = "Farhan"</code>
+
+                        </div>
+
+
+                        <div class="docs-type-card">
+
+                            <span class="type-symbol">T/F</span>
+
+                            <h3>Boolean</h3>
+
+                            <p>Represents true or false values.</p>
+
+                            <code>man active = shotto</code>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Boolean Values</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+man active = shotto
+man finished = mittha
+
+lekho active
+lekho finished
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <p class="docs-explanation">
+                        <code>shotto</code> represents true, while
+                        <code>mittha</code> represents false.
+                    </p>
+
+                </article>
+
+
+                <!-- OPERATORS -->
+                <article class="docs-article" id="docs-operators">
+
+                    <div class="docs-kicker">EXPRESSIONS</div>
+
+                    <h2>Operators</h2>
+
+                    <p>
+                        Operators allow you to perform calculations,
+                        comparisons, and logical operations.
+                    </p>
+
+
+                    <h3>Arithmetic Operators</h3>
+
+                    <div class="docs-table-wrapper">
+
+                        <table class="docs-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Operator</th>
+                                    <th>Operation</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr><td><code>+</code></td><td>Addition</td></tr>
+                                <tr><td><code>-</code></td><td>Subtraction</td></tr>
+                                <tr><td><code>*</code></td><td>Multiplication</td></tr>
+                                <tr><td><code>/</code></td><td>Division</td></tr>
+                                <tr><td><code>%</code></td><td>Modulus</td></tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>Comparison Operators</h3>
+
+                    <div class="docs-table-wrapper">
+
+                        <table class="docs-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Operator</th>
+                                    <th>Meaning</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr><td><code>==</code></td><td>Equal</td></tr>
+                                <tr><td><code>!=</code></td><td>Not equal</td></tr>
+                                <tr><td><code>&gt;</code></td><td>Greater than</td></tr>
+                                <tr><td><code>&lt;</code></td><td>Less than</td></tr>
+                                <tr><td><code>&gt;=</code></td><td>Greater than or equal</td></tr>
+                                <tr><td><code>&lt;=</code></td><td>Less than or equal</td></tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>Logical Operators</h3>
+
+                    <div class="docs-table-wrapper">
+
+                        <table class="docs-table">
+
+                            <thead>
+                                <tr>
+                                    <th>NiyomScript</th>
+                                    <th>Meaning</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr><td><code>ebong</code></td><td>AND</td></tr>
+                                <tr><td><code>othoba</code></td><td>OR</td></tr>
+                                <tr><td><code>na</code></td><td>NOT</td></tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Operators Example</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+man x = 10
+man y = 3
+
+lekho x + y
+lekho x * y
+lekho x % y
+
+niyom_end</code></pre>
+
+                    </div>
+
+                </article>
+
+
+                <!-- OUTPUT -->
+                <article class="docs-article" id="docs-output">
+
+                    <div class="docs-kicker">DISPLAY</div>
+
+                    <h2>Output</h2>
+
+                    <p>
+                        Use <code>lekho</code> to display information
+                        in the output console.
+                    </p>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Output Example</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+lekho "Hello NiyomScript!"
+lekho 100
+lekho 10 + 20
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <div class="docs-output-preview">
+
+                        <div class="preview-title">OUTPUT</div>
+
+                        <pre>Hello NiyomScript!
+100
+30</pre>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CONDITIONS -->
+                <article class="docs-article" id="docs-conditions">
+
+                    <div class="docs-kicker">DECISION MAKING</div>
+
+                    <h2>Conditions</h2>
+
+                    <p>
+                        Conditional statements allow your program to make decisions
+                        based on whether an expression is true or false.
+                        A condition starts with <code>jodi</code>,
+                        followed by an expression and <code>tahole</code>.
+                        Every conditional block ends with <code>bondho</code>.
+                    </p>
+
+
+                    <h3>If — jodi</h3>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>If / Else</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+man age = 20
+
+jodi age >= 18 tahole
+    lekho "Adult"
+noyto
+    lekho "Minor"
+bondho
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <h3>Else If — nahole_jodi</h3>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Multiple Conditions</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+man marks = 85
+
+jodi marks >= 90 tahole
+    lekho "A+"
+nahole_jodi marks >= 80 tahole
+    lekho "A"
+noyto
+    lekho "Need improvement"
+bondho
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <h3>Nested Conditions</h3>
+
+                    <p>
+                        You can place a condition inside another condition.
+                        Each nested block must be closed with its own
+                        <code>bondho</code>.
+                    </p>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Nested If</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+man age = 20
+man marks = 85
+
+jodi age >= 18 tahole
+    lekho "Adult"
+
+    jodi marks >= 80 tahole
+        lekho "Good Result"
+    bondho
+
+noyto
+    lekho "Minor"
+bondho
+
+niyom_end</code></pre>
+
+                    </div>
+
+                </article>
+
+
+                <!-- LOOPS -->
+                <article class="docs-article" id="docs-loops">
+
+                    <div class="docs-kicker">REPETITION</div>
+
+                    <h2>Loops</h2>
+
+                    <p>
+                        Loops execute a block of code repeatedly while
+                        a specified condition remains true.
+                        NiyomScript uses <code>totokkhon</code>
+                        to create a while loop.
+                    </p>
+
+
+                    <h3>While — totokkhon</h3>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>While Loop</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+man count = 1
+
+totokkhon count <= 5 tahole
+    lekho count
+    count = count + 1
+bondho
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <div class="docs-output-preview">
+
+                        <div class="preview-title">OUTPUT</div>
+
+                        <pre>1
+2
+3
+4
+5</pre>
+
+                    </div>
+
+
+                    <h3>Nested Loop and Condition</h3>
+
+                    <p>
+                        Conditions can also be used inside loops.
+                        Each inner and outer block must have its own
+                        <code>bondho</code>.
+                    </p>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Loop with Condition</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+man count = 1
+
+totokkhon count <= 3 tahole
+    lekho count
+
+    jodi count == 2 tahole
+        lekho "Middle"
+    bondho
+
+    count = count + 1
+bondho
+
+niyom_end</code></pre>
+
+                    </div>
+
+                </article>
+
+
+                <!-- EXAMPLES -->
+                <article class="docs-article" id="docs-examples">
+
+                    <div class="docs-kicker">PRACTICE</div>
+
+                    <h2>Example Programs</h2>
+
+                    <p>
+                        Explore some simple programs written using NiyomScript.
+                    </p>
+
+
+                    <h3>Even or Odd</h3>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Even / Odd Checker</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+man number = 10
+
+jodi number % 2 == 0 tahole
+    lekho "Even Number"
+noyto
+    lekho "Odd Number"
+bondho
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <h3>Sum of Numbers</h3>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Sum Using Loop</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+man count = 1
+man sum = 0
+
+totokkhon count <= 5 tahole
+    sum = sum + count
+    count = count + 1
+bondho
+
+lekho sum
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <div class="docs-output-preview">
+
+                        <div class="preview-title">OUTPUT</div>
+
+                        <pre>15</pre>
+
+                    </div>
+
+                </article>
+
+
+                <!-- DOCS END -->
+                <div class="docs-end">
+
+                    <div class="docs-end-icon">✓</div>
+
+                    <h3>You've reached the end!</h3>
+
+                    <p>Now it's time to experiment with NiyomScript.</p>
+
+                    <a href="#playground" class="primary-button">
+                        Open Playground →
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-brand">
+
+            <div class="brand-logo footer-logo">N</div>
+
+            <div>
+                <span class="brand-name">NiyomScript</span>
+                <span class="brand-subtitle">Custom Programming Language</span>
+            </div>
+
+        </div>
+
+
+        <p>Built from scratch with curiosity &amp; code.</p>
+
+
+        <div class="footer-bottom">
+
+            <span>© 2026 NiyomScript</span>
+
+            <span>Designed &amp; Developed with ♥</span>
+
+        </div>
+
+    </footer>
+
+
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>
