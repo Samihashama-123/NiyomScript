@@ -8,7 +8,6 @@ function validateAST(ast) {
     }
 
     ast.body.forEach(validateStatement);
-
     return true;
 }
 
@@ -22,7 +21,6 @@ function validateStatement(node) {
             if (typeof node.name !== "string") {
                 throw new Error("Invalid variable declaration name");
             }
-
             validateExpression(node.initializer);
             break;
 
@@ -34,8 +32,30 @@ function validateStatement(node) {
             if (typeof node.name !== "string") {
                 throw new Error("Invalid assignment variable name");
             }
-
             validateExpression(node.value);
+            break;
+
+        case "IndexAssignment":
+            if (typeof node.object !== "string") {
+                throw new Error("Invalid index assignment object name");
+            }
+            validateExpression(node.index);
+            validateExpression(node.value);
+            break;
+
+        case "FunctionDeclaration":
+            if (typeof node.name !== "string" || !Array.isArray(node.params)) {
+                throw new Error("Invalid function declaration");
+            }
+            validateBlock(node.body);
+            break;
+
+        case "ReturnStatement":
+            validateExpression(node.argument);
+            break;
+
+        case "ExpressionStatement":
+            validateExpression(node.expression);
             break;
 
         case "IfStatement":
@@ -52,9 +72,7 @@ function validateStatement(node) {
             break;
 
         default:
-            throw new Error(
-                `Unknown AST statement type: ${node.type}`
-            );
+            throw new Error(`Unknown AST statement type: ${node.type}`);
     }
 }
 
@@ -67,7 +85,6 @@ function validateIfStatement(node) {
         if (!branch || typeof branch !== "object") {
             throw new Error("Invalid if branch");
         }
-
         validateExpression(branch.condition);
         validateBlock(branch.body);
     });
@@ -96,8 +113,7 @@ function validateExpression(node) {
 
     switch (node.type) {
         case "NumberLiteral":
-            if (typeof node.value !== "number" &&
-                typeof node.value !== "string") {
+            if (typeof node.value !== "number" && typeof node.value !== "string") {
                 throw new Error("Invalid number literal");
             }
             break;
@@ -109,8 +125,7 @@ function validateExpression(node) {
             break;
 
         case "BooleanLiteral":
-            if (typeof node.value !== "boolean" &&
-                typeof node.value !== "string") {
+            if (typeof node.value !== "boolean" && typeof node.value !== "string") {
                 throw new Error("Invalid boolean literal");
             }
             break;
@@ -121,11 +136,36 @@ function validateExpression(node) {
             }
             break;
 
+        case "ArrayLiteral":
+            if (!Array.isArray(node.elements)) {
+                throw new Error("Invalid array literal");
+            }
+            node.elements.forEach(validateExpression);
+            break;
+
+        case "IndexExpression":
+            validateExpression(node.object);
+            validateExpression(node.index);
+            break;
+
+        case "CallExpression":
+            validateExpression(node.callee);
+            if (!Array.isArray(node.arguments)) {
+                throw new Error("Invalid call expression arguments");
+            }
+            node.arguments.forEach(validateExpression);
+            break;
+
+        case "InputExpression":
+            if (node.prompt !== null && node.prompt !== undefined) {
+                validateExpression(node.prompt);
+            }
+            break;
+
         case "BinaryExpression":
             if (typeof node.operator !== "string") {
                 throw new Error("Invalid binary operator");
             }
-
             validateExpression(node.left);
             validateExpression(node.right);
             break;
@@ -134,14 +174,11 @@ function validateExpression(node) {
             if (typeof node.operator !== "string") {
                 throw new Error("Invalid unary operator");
             }
-
             validateExpression(node.argument);
             break;
 
         default:
-            throw new Error(
-                `Unknown AST expression type: ${node.type}`
-            );
+            throw new Error(`Unknown AST expression type: ${node.type}`);
     }
 }
 

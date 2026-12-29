@@ -1,4 +1,3 @@
-
 const KEYWORDS = [
     "niyom_start",
     "niyom_end",
@@ -9,7 +8,10 @@ const KEYWORDS = [
     "noyto",
     "totokkhon",
     "tahole",
-    "bondho"
+    "bondho",
+    "kaj",
+    "ferot",
+    "nao"
 ];
 
 const BOOLEAN_VALUES = {
@@ -44,6 +46,8 @@ const OPERATORS = [
 const PUNCTUATION = [
     "(",
     ")",
+    "[",
+    "]",
     ","
 ];
 
@@ -68,7 +72,6 @@ function tokenize(source) {
 
     function advance() {
         const char = source[index];
-
         index++;
 
         if (char === "\n") {
@@ -94,13 +97,7 @@ function tokenize(source) {
         const char = source[index];
 
         // Ignore spaces and tabs
-        if (char === " " || char === "\t" || char === "\r") {
-            advance();
-            continue;
-        }
-
-        // New line
-        if (char === "\n") {
+        if (char === " " || char === "\t" || char === "\r" || char === "\n") {
             advance();
             continue;
         }
@@ -123,19 +120,14 @@ function tokenize(source) {
             continue;
         }
 
-        // String
-        if (char === '"') {
-            advance();
-
+        // String (supports both " and ')
+        if (char === '"' || char === "'") {
+            const quote = advance();
             let string = "";
 
-            while (
-                index < source.length &&
-                source[index] !== '"'
-            ) {
+            while (index < source.length && source[index] !== quote) {
                 if (source[index] === "\\" && index + 1 < source.length) {
                     advance();
-
                     const escaped = advance();
 
                     if (escaped === "n") {
@@ -157,7 +149,6 @@ function tokenize(source) {
             }
 
             advance();
-
             addToken("STRING", string, tokenLine, tokenColumn);
             continue;
         }
@@ -166,41 +157,18 @@ function tokenize(source) {
         if (isLetter(char)) {
             let word = "";
 
-            while (
-                index < source.length &&
-                isAlphaNumeric(source[index])
-            ) {
+            while (index < source.length && isAlphaNumeric(source[index])) {
                 word += advance();
             }
 
             if (Object.hasOwn(BOOLEAN_VALUES, word)) {
-                addToken(
-                    "BOOLEAN",
-                    BOOLEAN_VALUES[word],
-                    tokenLine,
-                    tokenColumn
-                );
+                addToken("BOOLEAN", BOOLEAN_VALUES[word], tokenLine, tokenColumn);
             } else if (Object.hasOwn(LOGICAL_OPERATORS, word)) {
-                addToken(
-                    "OPERATOR",
-                    LOGICAL_OPERATORS[word],
-                    tokenLine,
-                    tokenColumn
-                );
+                addToken("OPERATOR", LOGICAL_OPERATORS[word], tokenLine, tokenColumn);
             } else if (KEYWORDS.includes(word)) {
-                addToken(
-                    "KEYWORD",
-                    word,
-                    tokenLine,
-                    tokenColumn
-                );
+                addToken("KEYWORD", word, tokenLine, tokenColumn);
             } else {
-                addToken(
-                    "IDENTIFIER",
-                    word,
-                    tokenLine,
-                    tokenColumn
-                );
+                addToken("IDENTIFIER", word, tokenLine, tokenColumn);
             }
 
             continue;
@@ -221,27 +189,14 @@ function tokenize(source) {
                 advance();
             }
 
-            addToken(
-                "OPERATOR",
-                matchedOperator,
-                tokenLine,
-                tokenColumn
-            );
-
+            addToken("OPERATOR", matchedOperator, tokenLine, tokenColumn);
             continue;
         }
 
         // Punctuation
         if (PUNCTUATION.includes(char)) {
             advance();
-
-            addToken(
-                "PUNCTUATION",
-                char,
-                tokenLine,
-                tokenColumn
-            );
-
+            addToken("PUNCTUATION", char, tokenLine, tokenColumn);
             continue;
         }
 

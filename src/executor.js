@@ -1,13 +1,4 @@
-
-/**
- * NiyomScript Execution Engine
- *
- * Runs generated JavaScript inside a Web Worker.
- * Captures console output and runtime errors.
- * Supports execution timeout by terminating the Worker.
- */
-
-export function runJavaScript(code, timeoutMs = 2000) {
+export function runJavaScript(code, timeoutMs = 2000, onInput = null) {
     if (typeof code !== "string") {
         return Promise.reject(
             new TypeError("Generated JavaScript must be a string.")
@@ -23,9 +14,32 @@ export function runJavaScript(code, timeoutMs = 2000) {
     return new Promise((resolve) => {
         const output = [];
         let finished = false;
+        let timeout = null;
 
-        // Worker code
         const workerSource = `
+            let inputResolver = null;
+
+            function __niyomInput(promptText = "") {
+                return new Promise((resolve) => {
+                    inputResolver = resolve;
+                    self.postMessage({
+                        type: "input-request",
+                        prompt: String(promptText)
+                    });
+                });
+            }
+
+            self.onmessage = (e) => {
+                if (e.data && e.data.type === "input-response" && inputResolver) {
+                    const resolver = inputResolver;
+                    inputResolver = null;
+                    const raw = e.data.value;
+                    // Auto-convert pure numeric strings to Number
+                    const val = (raw !== "" && !isNaN(raw)) ? Number(raw) : raw;
+                    resolver(val);
+                }
+            };
+
             function formatValue(value) {
                 if (typeof value === "string") return value;
                 if (value === undefined) return "undefined";
@@ -48,26 +62,35 @@ export function runJavaScript(code, timeoutMs = 2000) {
             console.info = console.log;
             console.warn = console.log;
 
-            try {
-                // Generated NiyomScript JavaScript
-                ${code}
+            (async () => {
+                try {
+                    // Generated NiyomScript JavaScript
+                    ${code}
 
-                self.postMessage({ type: "finished" });
-            } catch (error) {
-                self.postMessage({
-                    type: "runtime-error",
-                    message: error.name + ": " + error.message
-                });
-            }
+                    self.postMessage({ type: "finished" });
+                } catch (error) {
+                    self.postMessage({
+                        type: "runtime-error",
+                        message: error.name + ": " + error.message
+                    });
+                }
+            })();
         `;
 
-        const blob = new Blob(
-            [workerSource],
-            { type: "text/javascript" }
-        );
-
+        const blob = new Blob([workerSource], { type: "text/javascript" });
         const workerURL = URL.createObjectURL(blob);
         const worker = new Worker(workerURL);
+
+        function startTimeout() {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                finish({
+                    output,
+                    error: `Execution stopped after ${timeoutMs} ms.`,
+                    timedOut: true
+                });
+            }, timeoutMs);
+        }
 
         function cleanup() {
             worker.terminate();
@@ -77,17 +100,28 @@ export function runJavaScript(code, timeoutMs = 2000) {
 
         function finish(result) {
             if (finished) return;
-
             finished = true;
             cleanup();
             resolve(result);
         }
 
-        worker.onmessage = (event) => {
+        worker.onmessage = async (event) => {
             const message = event.data;
 
             if (message.type === "output") {
                 output.push(message.value);
+            }
+
+            if (message.type === "input-request") {
+                clearTimeout(timeout); // Pause timeout while waiting for user
+                let userValue = "";
+                if (typeof onInput === "function") {
+                    userValue = await onInput(message.prompt);
+                } else {
+                    userValue = window.prompt(message.prompt) ?? "";
+                }
+                worker.postMessage({ type: "input-response", value: userValue });
+                startTimeout();
             }
 
             if (message.type === "runtime-error") {
@@ -115,12 +149,6 @@ export function runJavaScript(code, timeoutMs = 2000) {
             });
         };
 
-        const timeout = setTimeout(() => {
-            finish({
-                output,
-                error: `Execution stopped after ${timeoutMs} ms.`,
-                timedOut: true
-            });
-        }, timeoutMs);
+        startTimeout();
     });
 }
