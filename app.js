@@ -1,6 +1,6 @@
 /**
- * NiyomScript Playground
- * Main application controller
+- NiyomScript Playground
+- Main application controller
  */
 
 // Compiler modules
@@ -105,7 +105,7 @@ function escapeHTML(text) {
 
 function highlightCode(code) {
   const tokenPattern =
-    /\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b(?:niyom_start|niyom_end|man|lekho|jodi|nahole_jodi|noyto|totokkhon|tahole|bondho)\b|\b(?:ebong|othoba|na|shotto|mittha|true|false)\b|\b\d+(?:\.\d+)?\b|(?:==|!=|>=|<=|&&|\|\||[+\-*/%=<>!])|\b[a-zA-Z_]\w*(?=\s*\()/g;
+    /\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b(?:niyom_start|niyom_end|man|lekho|jodi|nahole_jodi|noyto|totokkhon|tahole|bondho|kaj|ferot|nao)\b|\b(?:ebong|othoba|na|shotto|mittha|true|false)\b|\b\d+(?:\.\d+)?\b|(?:==|!=|>=|<=|&&|\|\||[+\-*/%=<>!])|\b[a-zA-Z_]\w*(?=\s*\()/g;
 
   let result = "";
   let lastIndex = 0;
@@ -132,7 +132,7 @@ function highlightCode(code) {
     ) {
       className = "ns-boolean";
     } else if (
-      /^(niyom_start|niyom_end|man|lekho|jodi|nahole_jodi|noyto|totokkhon|tahole|bondho)$/.test(
+      /^(niyom_start|niyom_end|man|lekho|jodi|nahole_jodi|noyto|totokkhon|tahole|bondho|kaj|ferot|nao)$/.test(
         token,
       )
     ) {
@@ -233,6 +233,72 @@ function loadExample() {
 }
 
 // ==========================================
+// CONSOLE INPUT PROMPT (IN-CONSOLE)
+// ==========================================
+
+function requestConsoleInput(promptText) {
+  removePlaceholder();
+
+  return new Promise((resolve) => {
+    const row = document.createElement("div");
+    row.className = "output-input-row";
+    row.style.cssText = `
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0;
+      font-family: "Fira Code", "Consolas", monospace;
+    `;
+
+    const label = document.createElement("span");
+    label.textContent = promptText ? `${promptText} ` : "> ";
+    label.style.cssText = `
+      color: #a78bfa;
+      white-space: pre-wrap;
+    `;
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.placeholder = "Type and press Enter...";
+    input.style.cssText = `
+      flex: 1;
+      min-width: 80px;
+      background: rgba(15, 23, 42, 0.45);
+      border: none;
+      border-bottom: 1.5px solid #6366f1;
+      border-radius: 4px 4px 0 0;
+      color: #f8fafc;
+      padding: 4px 8px;
+      outline: none;
+      font-family: inherit;
+      font-size: inherit;
+    `;
+
+    row.append(label, input);
+    outputConsole.appendChild(row);
+    outputConsole.scrollTop = outputConsole.scrollHeight;
+    input.focus();
+
+    setStatus("Waiting for input...", "running");
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        const value = input.value;
+        input.disabled = true;
+        input.style.background = "transparent";
+        input.style.borderBottom = "none";
+        input.style.color = "#36d399";
+        input.placeholder = "";
+
+        setStatus("Executing...", "running");
+        resolve(value);
+      }
+    });
+  });
+}
+
+// ==========================================
 // RUN CODE
 // ==========================================
 
@@ -282,8 +348,8 @@ async function runCode() {
 
     setStatus("Executing...", "running");
 
-    // Stage 6: Execution Engine
-    const result = await runJavaScript(javascript, 2000);
+    // Stage 6: Execution Engine (with in-console input)
+    const result = await runJavaScript(javascript, 2000, requestConsoleInput);
 
     // Display captured output
     if (result.output && result.output.length > 0) {

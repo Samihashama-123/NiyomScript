@@ -1,39 +1,27 @@
-
-/**
- * NiyomScript JavaScript Code Generator
- *
- * Converts NiyomScript AST into standard JavaScript.
- */
-
 export class Generator {
     constructor() {
         this.indentLevel = 0;
     }
 
-    // Generate JavaScript from AST
     generate(ast) {
         if (!ast || ast.type !== "Program") {
             throw new Error("Invalid AST: Expected Program node.");
         }
 
         this.indentLevel = 0;
-
         return this.generateProgram(ast);
     }
 
-    // Program
     generateProgram(node) {
         return node.body
             .map(statement => this.generateStatement(statement))
             .join("\n");
     }
 
-    // Indentation
     indent() {
         return "    ".repeat(this.indentLevel);
     }
 
-    // Statements
     generateStatement(node) {
         switch (node.type) {
             case "VariableDeclaration":
@@ -48,6 +36,25 @@ export class Generator {
                 return this.indent() +
                     `${node.name} = ${this.generateExpression(node.value)};`;
 
+            case "IndexAssignment":
+                return this.indent() +
+                    `${node.object}[${this.generateExpression(node.index)}] = ${this.generateExpression(node.value)};`;
+
+            case "FunctionDeclaration":
+                return (
+                    this.indent() +
+                    `async function ${node.name}(${node.params.join(", ")}) ` +
+                    this.generateBlock(node.body, true)
+                );
+
+            case "ReturnStatement":
+                return this.indent() +
+                    `return ${this.generateExpression(node.argument)};`;
+
+            case "ExpressionStatement":
+                return this.indent() +
+                    `${this.generateExpression(node.expression)};`;
+
             case "IfStatement":
                 return this.generateIfStatement(node);
 
@@ -58,13 +65,10 @@ export class Generator {
                 return this.generateBlock(node);
 
             default:
-                throw new Error(
-                    `Unknown statement type: ${node.type}`
-                );
+                throw new Error(`Unknown statement type: ${node.type}`);
         }
     }
 
-    // If / else-if / else
     generateIfStatement(node) {
         let code = "";
 
@@ -89,7 +93,6 @@ export class Generator {
         return code.trimEnd();
     }
 
-    // While loop
     generateWhileStatement(node) {
         const condition = this.generateExpression(node.condition);
 
@@ -99,7 +102,6 @@ export class Generator {
         );
     }
 
-    // Block
     generateBlock(node, inline = false) {
         let code = "{\n";
 
@@ -116,7 +118,6 @@ export class Generator {
         return inline ? code : this.indent() + code;
     }
 
-    // Expressions
     generateExpression(node) {
         switch (node.type) {
             case "NumberLiteral":
@@ -130,6 +131,20 @@ export class Generator {
 
             case "Identifier":
                 return node.name;
+
+            case "ArrayLiteral":
+                return `[${node.elements.map(e => this.generateExpression(e)).join(", ")}]`;
+
+            case "IndexExpression":
+                return `${this.generateExpression(node.object)}[${this.generateExpression(node.index)}]`;
+
+            case "CallExpression":
+                return `(await ${this.generateExpression(node.callee)}(${node.arguments.map(a => this.generateExpression(a)).join(", ")}))`;
+
+            case "InputExpression": {
+                const promptCode = node.prompt ? this.generateExpression(node.prompt) : `""`;
+                return `(await __niyomInput(${promptCode}))`;
+            }
 
             case "BinaryExpression":
                 return (
@@ -145,14 +160,11 @@ export class Generator {
                 );
 
             default:
-                throw new Error(
-                    `Unknown expression type: ${node.type}`
-                );
+                throw new Error(`Unknown expression type: ${node.type}`);
         }
     }
 }
 
-// Convenient function
 export function generate(ast) {
     const generator = new Generator();
     return generator.generate(ast);

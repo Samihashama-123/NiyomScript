@@ -290,8 +290,11 @@
                 <a href="#docs-data-types" class="docs-link">Data Types</a>
                 <a href="#docs-operators" class="docs-link">Operators</a>
                 <a href="#docs-output" class="docs-link">Output</a>
+                <a href="#docs-input" class="docs-link">User Input</a>
                 <a href="#docs-conditions" class="docs-link">Conditions</a>
                 <a href="#docs-loops" class="docs-link">Loops</a>
+                <a href="#docs-arrays" class="docs-link">Arrays</a>
+                <a href="#docs-functions" class="docs-link">Functions</a>
                 <a href="#docs-examples" class="docs-link">Examples</a>
 
             </aside>
@@ -316,8 +319,9 @@
                     </p>
 
                     <p>
-                        The language includes variables, expressions, conditions,
-                        loops, logical operations, and output statements.
+                        The language includes variables, expressions, user input,
+                        arrays, functions, conditions, loops, logical operations,
+                        and output statements.
                     </p>
 
                     <div class="docs-info-box">
@@ -410,7 +414,7 @@ niyom_end</code></pre>
                         <li><code>niyom_start</code> — starts the program.</li>
                         <li><code>niyom_end</code> — ends the program.</li>
                         <li><code>//</code> — creates a single-line comment.</li>
-                        <li><code>bondho</code> — closes a condition or loop block.</li>
+                        <li><code>bondho</code> — closes a condition, loop, or function block.</li>
                         <li>Indentation improves readability.</li>
                     </ul>
 
@@ -514,7 +518,7 @@ niyom_end</code></pre>
 
                             <h3>String</h3>
 
-                            <p>Text enclosed inside quotation marks.</p>
+                            <p>Text enclosed inside single or double quotation marks.</p>
 
                             <code>man name = "Farhan"</code>
 
@@ -721,6 +725,49 @@ niyom_end</code></pre>
                 </article>
 
 
+                <!-- USER INPUT -->
+                <article class="docs-article" id="docs-input">
+
+                    <div class="docs-kicker">INTERACTION</div>
+
+                    <h2>User Input</h2>
+
+                    <p>
+                        Use <code>nao()</code> to take input from the user directly
+                        inside the output console. Pure numeric inputs are automatically
+                        converted into numbers so you can use them in calculations.
+                    </p>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Input Example</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+man nam = nao("Tomar nam ki?")
+lekho "Hello, " + nam
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <div class="docs-output-preview">
+
+                        <div class="preview-title">OUTPUT</div>
+
+                        <pre>Tomar nam ki? Prema
+Hello, Prema</pre>
+
+                    </div>
+
+                </article>
+
+
                 <!-- CONDITIONS -->
                 <article class="docs-article" id="docs-conditions">
 
@@ -911,6 +958,101 @@ totokkhon count <= 3 tahole
 bondho
 
 niyom_end</code></pre>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ARRAYS -->
+                <article class="docs-article" id="docs-arrays">
+
+                    <div class="docs-kicker">COLLECTIONS</div>
+
+                    <h2>Arrays</h2>
+
+                    <p>
+                        Arrays let you store multiple values inside a single variable
+                        using square brackets <code>[]</code>. Elements are zero-indexed,
+                        meaning the first element is at index <code>0</code>.
+                    </p>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Array Example</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+man nums = [10, 20, 30]
+nums[1] = 50
+
+lekho nums[0]
+lekho nums[1]
+lekho nums[2]
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <div class="docs-output-preview">
+
+                        <div class="preview-title">OUTPUT</div>
+
+                        <pre>10
+50
+30</pre>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FUNCTIONS -->
+                <article class="docs-article" id="docs-functions">
+
+                    <div class="docs-kicker">REUSABLE CODE</div>
+
+                    <h2>Functions</h2>
+
+                    <p>
+                        Functions allow you to group reusable blocks of code.
+                        Define a function using <code>kaj</code> followed by its name,
+                        parameters, and <code>tahole</code>. Use <code>ferot</code>
+                        to return a value, and close the function with <code>bondho</code>.
+                    </p>
+
+
+                    <div class="docs-code-card">
+
+                        <div class="code-card-header">
+                            <span>Function Example</span>
+                            <span class="code-language">NIYOM</span>
+                        </div>
+
+                        <pre><code>niyom_start
+
+kaj jog(a, b) tahole
+    ferot a + b
+bondho
+
+man result = jog(15, 25)
+lekho result
+
+niyom_end</code></pre>
+
+                    </div>
+
+
+                    <div class="docs-output-preview">
+
+                        <div class="preview-title">OUTPUT</div>
+
+                        <pre>40</pre>
 
                     </div>
 
