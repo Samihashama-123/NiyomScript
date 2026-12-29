@@ -1,47 +1,71 @@
-
 # NiyomScript
 
 A beginner-friendly programming language inspired by Bangla words, designed to make programming concepts easier to understand through familiar syntax.
 
 ## Overview
 
-NiyomScript is a custom programming language with its own syntax, tokenizer, parser, Abstract Syntax Tree (AST), validator, JavaScript code generator, and execution environment.
+NiyomScript is a custom programming language built from scratch with its own preprocessor, tokenizer, parser, Abstract Syntax Tree (AST), validator, JavaScript code generator, and Web Worker-based execution environment.
 
-Instead of traditional English keywords, NiyomScript uses Bangla-inspired keywords.
+Instead of traditional English keywords, NiyomScript uses Bangla-inspired keywords and includes an interactive browser playground with real-time JavaScript transpilation and in-console user input.
 
 ## Features
 
 - Bangla-inspired programming syntax
-- Variable declaration and assignment
-- Arithmetic expressions
-- Output statements
-- Boolean values
-- Conditional statements (`jodi`, `noyto`, `nahole_jodi`)
+- Variable declaration and reassignment (`man`)
+- Data types: Numbers, Strings (single & double quotes), Booleans (`shotto`, `mittha`), and Arrays (`[]`)
+- Interactive in-console User Input (`nao`) with automatic numeric conversion
+- Functions with parameters, local scope tracking, and return values (`kaj`, `ferot`)
+- Conditional statements (`jodi`, `nahole_jodi`, `noyto`)
 - While loops (`totokkhon`)
-- Logical operators
-- Syntax validation
-- Error reporting with line and column information
-- JavaScript code generation
-- Browser-based playground
-- Syntax highlighting
-- Documentation and code examples
+- Arithmetic, comparison, and logical operators
+- Single-line (`//`) and multiline (`/* ... */`) comments
+- Syntax validation and AST whitelisting
+- Error reporting with line and column pointers
+- Async JavaScript code generation (transpiler)
+- Browser-based playground with syntax highlighting and live output console
+- Built-in language documentation and code examples
 
 ## Example
 
 ```text
 niyom_start
 
-man name = "Farhan"
-man age = 22
+man student = nao("Student er nam ki?")
+man marks = [0, 0, 0]
 
-lekho "Hello, World!"
-lekho name
+marks[0] = nao("Bangla marks dao:")
+marks[1] = nao("English marks dao:")
+marks[2] = nao("Math marks dao:")
 
-jodi age >= 18 tahole
-    lekho "Adult"
-noyto
-    lekho "Minor"
+kaj mot_marks(arr) tahole
+    man sum = 0
+    man i = 0
+    totokkhon i < 3 tahole
+        sum = sum + arr[i]
+        i = i + 1
+    bondho
+    ferot sum
 bondho
+
+kaj grade_ber_koro(total) tahole
+    man avg = total / 3
+    jodi avg >= 80 tahole
+        ferot "A+"
+    nahole_jodi avg >= 70 tahole
+        ferot "A"
+    nahole_jodi avg >= 60 tahole
+        ferot "B"
+    noyto
+        ferot "C"
+    bondho
+bondho
+
+man total = mot_marks(marks)
+man grade = grade_ber_koro(total)
+
+lekho "Student: " + student
+lekho "Total Marks: " + total
+lekho "Grade: " + grade
 
 niyom_end
 ```
@@ -54,11 +78,14 @@ niyom_end
 | `niyom_end` | End of program |
 | `man` | Declare variable |
 | `lekho` | Print output |
+| `nao("...")` | Take user input inside the console |
+| `kaj` | Declare a function |
+| `ferot` | Return a value from a function |
 | `jodi` | If |
 | `nahole_jodi` | Else if |
 | `noyto` | Else |
 | `totokkhon` | While loop |
-| `tahole` | Condition separator |
+| `tahole` | Condition / loop / function block starter |
 | `bondho` | Close a block |
 | `shotto` | True |
 | `mittha` | False |
@@ -69,16 +96,13 @@ niyom_end
 ## Operators
 
 ### Arithmetic
-
 `+` `-` `*` `/` `%`
 
 ### Comparison
-
 `>` `<` `>=` `<=` `==` `!=`
 
 ### Logical
-
-`ebong` `othoba` `na`
+`ebong` (`&&`) · `othoba` (`||`) · `na` (`!`)
 
 ## Compiler Pipeline
 
@@ -103,13 +127,13 @@ AST
 AST Validator
      |
      v
-JavaScript Generator
+JavaScript Generator (async/await)
      |
      v
-Executor
+Web Worker Executor (with interactive I/O)
      |
      v
-Output
+Output Console
 ```
 
 ## Project Structure
@@ -154,23 +178,21 @@ npm run test:step3
 - JavaScript code generation
 - Variables and assignment
 - Arithmetic expressions
-- Conditional statements
-- Else-if
+- Conditional statements and else-if
 - While loops
-- Boolean values
-- Logical operators
+- Boolean values and logical operators
 - Error handling
 
 ## Technologies Used
 
-- JavaScript
+- JavaScript (ES Modules & Web Workers)
 - HTML5
 - CSS3
 - Node.js
 
 ## Project Status
 
-The core language pipeline and browser playground have been implemented. The current version includes preprocessing, tokenization, parsing, AST validation, JavaScript generation, and execution.
+The core language pipeline and interactive browser playground are complete. The current version supports preprocessing, tokenization, parsing, AST validation, async JavaScript generation, and safe Web Worker execution with variables, strings, arrays, functions, conditions, loops, and in-console user input.
 
 ---
 
